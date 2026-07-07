@@ -8,6 +8,7 @@ class I18n {
         this.translations = {};
         this.supportedLanguages = ['ko', 'en', 'zh', 'hi', 'ru', 'ja', 'es', 'pt', 'id', 'tr', 'de', 'fr'];
         this.currentLang = this.detectLanguage();
+        document.documentElement.lang = this.currentLang;
         this.isLoading = false;
     }
 
@@ -15,10 +16,24 @@ class I18n {
      * Detect language from localStorage or browser
      */
     detectLanguage() {
+        try {
+            const params = new URLSearchParams(window.location.search);
+            const urlLang = params.get('lang');
+            if (urlLang && this.supportedLanguages.includes(urlLang)) {
+                return urlLang;
+            }
+        } catch (e) {
+            console.warn('Failed to detect URL language:', e.message);
+        }
+
         // Check localStorage first
-        const saved = localStorage.getItem('i18n_language');
-        if (saved && this.supportedLanguages.includes(saved)) {
-            return saved;
+        try {
+            const saved = localStorage.getItem('i18n_language');
+            if (saved && this.supportedLanguages.includes(saved)) {
+                return saved;
+            }
+        } catch (e) {
+            console.warn('localStorage not available for language detection:', e.message);
         }
 
         // Check browser language
@@ -98,7 +113,12 @@ class I18n {
         this.isLoading = true;
         await this.loadTranslations(lang);
         this.currentLang = lang;
-        localStorage.setItem('i18n_language', lang);
+        document.documentElement.lang = lang;
+        try {
+            localStorage.setItem('i18n_language', lang);
+        } catch (e) {
+            console.warn('Failed to save language preference:', e.message);
+        }
         this.updateUI();
         this.isLoading = false;
 
