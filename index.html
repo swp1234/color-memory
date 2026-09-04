@@ -5,18 +5,14 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title data-i18n="app.title">Color Memory - Free Online Simon Says Brain Game | DopaBrain</title>
     <meta name="description" content="Test your color memory with this Simon Says-style brain game. Follow the color sequence and see how far you can go. Free online!">
-    <meta name="dateModified" content="2026-07-07">
+    <meta name="dateModified" content="2026-09-05">
     <meta name="robots" content="index, follow, max-image-preview:large">
     <meta name="keywords" content="색상 게임, 기억력 게임, Simon Says, 두뇌 게임, 반응속도 게임, 무료 게임">
     <meta name="theme-color" content="#3498db">
 
     <!-- Preconnect to external services for performance -->
     <link rel="preconnect" href="https://www.googletagmanager.com">
-    <link rel="preconnect" href="https://pagead2.googlesyndication.com">
     <link rel="dns-prefetch" href="https://www.google-analytics.com">
-
-    <!-- AdSense Script (loaded once in head) -->
-    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3600813755953882" crossorigin="anonymous"></script>
 
     <!-- Open Graph -->
     <meta property="og:title" content="Color Memory - Free Online Simon Says Brain Game | DopaBrain">
@@ -82,13 +78,6 @@
             "price": "0",
             "priceCurrency": "USD",
             "availability": "https://schema.org/InStock"
-        },
-        "aggregateRating": {
-            "@type": "AggregateRating",
-            "ratingValue": "4.2",
-            "ratingCount": "1340",
-            "bestRating": "5",
-            "worstRating": "1"
         },
         "featureList": "Simon Says sequence, progressive speed increase, color memory test, score system, high score saving, multilingual support, responsive design"
     }
@@ -168,7 +157,7 @@
     <!-- Prefetch app scripts -->
     <link rel="prefetch" href="js/app.js">
 </head>
-<body>
+<body data-ad-serving="suspended-invalid-traffic-2026-09-03">
     <!-- Skip to main content link for keyboard users -->
     <a href="#main-content" class="skip-link" data-i18n="app.skipLink">Skip to main</a>
 
@@ -228,16 +217,6 @@
                 </div>
             </div>
         </header>
-
-        <!-- Top Ad -->
-        <div class="ad-container ad-top">
-            <ins class="adsbygoogle"
-                style="display:block"
-                data-ad-client="ca-pub-3600813755953882"
-                data-ad-slot="auto"
-                data-ad-format="horizontal"
-                data-full-width-responsive="true"></ins>
-        </div>
 
         <!-- Game Area -->
         <main class="game-container" id="main-content">
@@ -299,33 +278,23 @@
                         <button id="share-btn" class="btn btn-secondary" data-i18n="button.share">공유</button>
                     </div>
 
-                    <!-- Social Share Buttons -->
-                    <div class="share-section" id="share-section">
-                        <button class="share-btn share-twitter" id="shareTwitterBtn" aria-label="Share on Twitter">
-                            <span>𝕏</span> <span data-i18n="share.twitter">Twitter</span>
-                        </button>
-                        <button class="share-btn share-url" id="shareUrlBtn" aria-label="Copy URL">
-                            <span data-i18n="share.copyUrl">📋 Copy URL</span>
-                        </button>
-                    </div>
-
                     <!-- Related Games Cross-Promo -->
                     <div class="related-tests">
                         <h3 data-i18n="game.moreGames">More Games</h3>
                         <div class="related-grid">
-                            <a href="/memory-card/" class="related-card" style="--card-color: #9b59b6">
+                            <a href="/memory-card/" class="related-card" data-related-slug="memory-card" style="--card-color: #9b59b6">
                                 <span class="related-emoji">🃏</span>
                                 <span class="related-name" data-i18n="related.memoryCard">Memory Card</span>
                             </a>
-                            <a href="/emoji-merge/" class="related-card" style="--card-color: #f39c12">
+                            <a href="/emoji-merge/" class="related-card" data-related-slug="emoji-merge" style="--card-color: #f39c12">
                                 <span class="related-emoji">😊</span>
                                 <span class="related-name" data-i18n="related.emojiMerge">Emoji Merge</span>
                             </a>
-                            <a href="/block-puzzle/" class="related-card" style="--card-color: #e74c3c">
+                            <a href="/block-puzzle/" class="related-card" data-related-slug="block-puzzle" style="--card-color: #e74c3c">
                                 <span class="related-emoji">🧱</span>
                                 <span class="related-name" data-i18n="related.blockPuzzle">Block Puzzle</span>
                             </a>
-                            <a href="/puzzle-2048/" class="related-card" style="--card-color: #2ecc71">
+                            <a href="/puzzle-2048/" class="related-card" data-related-slug="puzzle-2048" style="--card-color: #2ecc71">
                                 <span class="related-emoji">🔢</span>
                                 <span class="related-name" data-i18n="related.puzzle2048">2048</span>
                             </a>
@@ -334,16 +303,6 @@
                 </div>
             </div>
         </main>
-
-        <!-- Bottom Ad -->
-        <div class="ad-container ad-bottom">
-            <ins class="adsbygoogle"
-                style="display:block"
-                data-ad-client="ca-pub-3600813755953882"
-                data-ad-slot="auto"
-                data-ad-format="horizontal"
-                data-full-width-responsive="true"></ins>
-        </div>
 
         
 
@@ -365,9 +324,6 @@
     <script src="js/i18n.js" defer></script>
     <script src="js/sound-engine.js" defer></script>
     <script src="/portal/js/haptic.js" defer></script>
-    <script src="/portal/js/daily-streak.js" defer></script>
-    <script src="/portal/js/achievements.js" defer></script>
-    <script src="/portal/js/game-ads.js" defer></script>
     <script src="js/app.js" defer></script>
 
     <!-- Google Analytics -->
@@ -377,10 +333,7 @@
         function gtag(){dataLayer.push(arguments);}
         gtag('js', new Date());
         gtag('config', 'G-J8GSWM40TV');
-        setTimeout(function(){gtag('event','page_engage',{event_category:'color_memory',engagement_time_msec:5000})},5000);
     </script>
-
-    <!-- AdSense is already loaded in head -->
 
     <!-- Service Worker -->
     <script>
@@ -390,30 +343,5 @@
             });
         }
     </script>
-    <!-- Social Share Buttons CSS & JS -->
-    <style>
-        .share-section{display:flex;gap:8px;justify-content:center;margin-top:12px;flex-wrap:wrap}
-        .share-btn{min-height:44px;padding:10px 20px;border:none;border-radius:12px;font-size:14px;font-weight:600;cursor:pointer;transition:all .2s;display:inline-flex;align-items:center;gap:6px;font-family:inherit}
-        .share-btn:hover{transform:translateY(-1px)}
-        .share-twitter{background:#000;color:#fff}
-        .share-url{background:rgba(255,255,255,.1);color:rgba(255,255,255,.8);border:1px solid rgba(255,255,255,.15)}
-        [data-theme="light"] .share-url{background:rgba(0,0,0,.05);color:#333;border-color:rgba(0,0,0,.1)}
-    </style>
-    <script>
-        document.getElementById('shareTwitterBtn')?.addEventListener('click',function(){var t=document.title+' '+window.location.href;window.open('https://twitter.com/intent/tweet?text='+encodeURIComponent(t),'_blank');if(typeof gtag!=='undefined')gtag('event','share',{method:'twitter'})});
-        document.getElementById('shareUrlBtn')?.addEventListener('click',function(){var b=this;navigator.clipboard.writeText(window.location.href).then(function(){b.textContent=(window.i18n?.t('share.copied')||'✅ Copied!');setTimeout(function(){b.innerHTML=(window.i18n?.t('share.copyUrl')||'📋 Copy URL')},2000)});if(typeof gtag!=='undefined')gtag('event','share',{method:'url_copy'})});
-    </script>
-        <!-- Related Games (SEO Internal Links) -->
-    <section class="related-games" style="margin:20px auto;padding:16px;max-width:480px;background:rgba(255,255,255,0.05);border-radius:12px;">
-      <p style="font-size:13px;color:#aaa;margin:0 0 8px 0;font-weight:600;">More Free Games</p>
-      <div style="display:flex;gap:8px;flex-wrap:wrap;">
-        <a href="/memory-card/" style="padding:6px 12px;background:rgba(255,255,255,0.08);border-radius:8px;text-decoration:none;color:inherit;font-size:13px;">🃏 Memory Card</a>
-        <a href="/reaction-test/" style="padding:6px 12px;background:rgba(255,255,255,0.08);border-radius:8px;text-decoration:none;color:inherit;font-size:13px;">⚡ Reaction Test</a>
-        <a href="/minesweeper/" style="padding:6px 12px;background:rgba(255,255,255,0.08);border-radius:8px;text-decoration:none;color:inherit;font-size:13px;">💣 Minesweeper</a>
-        <a href="/block-puzzle/" style="padding:6px 12px;background:rgba(255,255,255,0.08);border-radius:8px;text-decoration:none;color:inherit;font-size:13px;">🧩 Block Puzzle</a>
-        <a href="/puzzle-2048/" style="padding:6px 12px;background:rgba(255,255,255,0.08);border-radius:8px;text-decoration:none;color:inherit;font-size:13px;">🔢 2048 Puzzle</a>
-      </div>
-    </section>
-    <script src="/portal/js/cross-promo.js" defer></script>
 </body>
 </html>

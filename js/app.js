@@ -1,3 +1,12 @@
+const colorMemoryTrackedStages = new Set();
+function trackColorMemoryStage(eventName) {
+    if (colorMemoryTrackedStages.has(eventName)) return;
+    colorMemoryTrackedStages.add(eventName);
+    if (typeof gtag === 'function') {
+        gtag('event', eventName, { event_category: 'color_memory' });
+    }
+}
+
 /**
  * Color Memory Game - Main Application Logic
  * Simon Says style color memory game
@@ -82,36 +91,6 @@ class ColorMemoryGame {
         // Intro demo animation (runs on page load)
         this._playIntroDemo();
 
-        // GA4 engagement tracking
-        this.engagementTracked = false;
-        this.trackFirstInteraction();
-    }
-
-    /**
-     * Track first interaction for GA4 engagement (reduces bounce rate)
-     */
-    trackFirstInteraction() {
-        const handler = () => {
-            this.trackEngagement('first_interaction');
-            document.removeEventListener('click', handler);
-            document.removeEventListener('keydown', handler);
-        };
-        document.addEventListener('click', handler, { once: true });
-        document.addEventListener('keydown', handler, { once: true });
-    }
-
-    /**
-     * Track GA4 engagement event
-     */
-    trackEngagement(label) {
-        if (this.engagementTracked) return;
-        this.engagementTracked = true;
-        if (typeof gtag === 'function') {
-            gtag('event', 'engagement', {
-                event_category: 'color_memory',
-                event_label: label
-            });
-        }
     }
 
     hideLoader() {
@@ -218,12 +197,15 @@ class ColorMemoryGame {
         this.startBtn.addEventListener('click', () => this.startGame());
         this.resetBtn.addEventListener('click', () => this.resetGame());
         this.playAgainBtn.addEventListener('click', () => this.startGame());
-        this.shareBtn.addEventListener('click', () => this.shareScore());
+        this.shareBtn.addEventListener('click', () => this.shareGame());
+
+        document.querySelectorAll('[data-related-slug]').forEach((link) => {
+            link.addEventListener('click', () => trackColorMemoryStage('color_memory_related_click'));
+        });
 
         // Color button events
         this.colorButtons.forEach(btn => {
             btn.addEventListener('click', (e) => this.handleColorClick(e));
-            btn.addEventListener('touchstart', (e) => this.handleColorClick(e));
         });
 
         // Keyboard support
@@ -243,7 +225,6 @@ class ColorMemoryGame {
     // ========================
 
     startGame() {
-        if (typeof GameAds !== 'undefined') GameAds.removeRewardButton('#game-over-screen');
         this.userSequence = [];
         this.round = 1;
         this.lives = 3;
@@ -268,8 +249,7 @@ class ColorMemoryGame {
         this.updateLivesDisplay();
         this.showGameScreen();
         this.playRound();
-        if(typeof gtag!=='undefined') gtag('event','game_start');
-        this.trackEngagement('game_start');
+        trackColorMemoryStage('color_memory_start');
     }
 
     resetGame() {
@@ -754,12 +734,7 @@ class ColorMemoryGame {
             setTimeout(() => {
                 this.round++;
                 this.playCount++;
-
-                // Check for interstitial ad every 3 plays
-                if (this.playCount % 3 === 0) {
-                    this.showInterstitialAd();
-                }
-
+                trackColorMemoryStage('color_memory_progress');
                 this.playRound();
             }, 500);
         }
@@ -817,8 +792,6 @@ class ColorMemoryGame {
         const finalScore = this.round - 1;
         const cmGames = parseInt(localStorage.getItem('colorMemory_gamesPlayed')) || 0;
         localStorage.setItem('colorMemory_gamesPlayed', cmGames + 1);
-        if (typeof DailyStreak !== 'undefined') DailyStreak.report(finalScore);
-        if(typeof gtag!=='undefined') gtag('event','game_over',{score: finalScore});
         const level = Math.ceil(this.round / this.speedIncrementInterval);
 
         // Add score to leaderboard
@@ -838,7 +811,6 @@ class ColorMemoryGame {
             this.recordCheck.style.display = 'none';
         }
 
-        // Show game over screen (with interstitial ad)
         const showGameOver = () => {
             this.showGameOverScreen();
             this.finalScoreDisplay.textContent = finalScore;
@@ -853,37 +825,10 @@ class ColorMemoryGame {
                 this.showConfetti();
             }
 
-            // Report achievements
-            if (typeof GameAchievements !== 'undefined') GameAchievements.report({
-                bestScore: parseInt(localStorage.getItem('colorMemory_bestScore')) || 0,
-                gamesPlayed: parseInt(localStorage.getItem('colorMemory_gamesPlayed')) || 0
-            });
-
-            // Rewarded ad — watch ad for 2x score
-            if (typeof GameAds !== 'undefined') {
-                GameAds.injectRewardButton({
-                    container: '#game-over-screen',
-                    label: 'Watch Ad for 2x Score',
-                    onReward: () => {
-                        const doubled = finalScore * 2;
-                        this.finalScoreDisplay.textContent = doubled;
-                        if (doubled > this.bestScore) {
-                            this.bestScore = doubled;
-                            this._saveBestScore(doubled);
-                            this.finalBestScoreDisplay.textContent = doubled;
-                        }
-                    }
-                });
-            }
+            trackColorMemoryStage('color_memory_complete');
         };
 
-        setTimeout(() => {
-            if (typeof GameAds !== 'undefined') {
-                GameAds.showInterstitial({ onComplete: () => { showGameOver(); } });
-            } else {
-                showGameOver();
-            }
-        }, 500);
+        setTimeout(showGameOver, 500);
     }
 
     // ========================
@@ -1016,46 +961,22 @@ class ColorMemoryGame {
     }
 
     // ========================
-    // Ads
-    // ========================
-
-    showInterstitialAd() {
-        // This would be handled by Google AdSense
-        // Placeholder for interstitial ad logic
-        if (window.adsbygoogle) {
-            try {
-                (window.adsbygoogle = window.adsbygoogle || []).push({});
-            } catch (e) {
-                console.log('AdSense ad error:', e);
-            }
-        }
-    }
-
-    // ========================
     // Share
     // ========================
 
-    shareScore() {
-        const level = Math.ceil((this.round - 1) / this.speedIncrementInterval) || 1;
-        const score = parseInt(this.finalScoreDisplay.textContent);
-        const shareText = `🎮 I got ${score} points on Color Memory!\n🎯 Level: ${level}\n\nCan you beat my score?`;
-        const shareUrl = window.location.href;
-
-        // Try Web Share API
-        if (navigator.share) {
-            navigator.share({
-                title: 'Color Memory Game',
-                text: shareText,
-                url: shareUrl
-            }).catch(err => console.log('Share failed:', err));
-        } else {
-            // Fallback: Copy to clipboard
-            const fullText = shareText + '\n' + shareUrl;
-            navigator.clipboard.writeText(fullText).then(() => {
+    async shareGame() {
+        const text = 'I played Color Memory on DopaBrain.';
+        const url = 'https://dopabrain.com/color-memory/';
+        try {
+            if (navigator.share) {
+                await navigator.share({ title: 'Color Memory', text, url });
+            } else {
+                await navigator.clipboard.writeText(text + '\n' + url);
                 alert(window.i18n.t('share.copied') || 'Copied to clipboard!');
-            }).catch(() => {
-                alert(shareText);
-            });
+            }
+            trackColorMemoryStage('color_memory_share');
+        } catch (error) {
+            // Cancellation or denied clipboard access is not a completed share.
         }
     }
 
@@ -1167,17 +1088,5 @@ if (themeToggle) {
 
 document.addEventListener('DOMContentLoaded', () => {
     window.game = new ColorMemoryGame();
-    if (typeof DailyStreak !== 'undefined') DailyStreak.init({ gameId: 'color-memory', bestScoreKey: 'colorMemory_bestScore', minTarget: 3 });
-    if (typeof GameAds !== 'undefined') GameAds.init();
-    if (typeof GameAchievements !== 'undefined') GameAchievements.init({
-        gameId: 'color-memory',
-        defs: [
-            { id: 'score_5', stat: 'bestScore', target: 5, icon: '\uD83C\uDFA8', name: 'Color Starter' },
-            { id: 'score_10', stat: 'bestScore', target: 10, icon: '\uD83C\uDFA8', name: 'Color Expert' },
-            { id: 'score_20', stat: 'bestScore', target: 20, icon: '\uD83C\uDFA8', name: 'Color Master' },
-            { id: 'score_30', stat: 'bestScore', target: 30, icon: '\uD83C\uDFA8', name: 'Color Legend' },
-            { id: 'games_10', stat: 'gamesPlayed', target: 10, icon: '\uD83C\uDFAE', name: 'Regular' },
-            { id: 'games_50', stat: 'gamesPlayed', target: 50, icon: '\uD83C\uDFAE', name: 'Dedicated' },
-        ]
-    });
+    trackColorMemoryStage('color_memory_view');
 });
