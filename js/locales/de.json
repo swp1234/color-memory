@@ -2,7 +2,8 @@
   "app": {
     "title": "Farbgedächtnistest",
     "subtitle": "Testen Sie Ihre Gedächtnisfähigkeiten",
-    "loading": "Wird geladen..."
+    "loading": "Wird geladen...",
+    "skipLink": "Zum Inhalt"
   },
   "game": {
     "round": "Runde",
@@ -35,7 +36,8 @@
     "tutorialStep2": "Wiederhole die Farben in der Reihenfolge",
     "tutorialStep3": "Jede Runde kommt eine Farbe hinzu",
     "tutorialGotIt": "Verstanden!",
-    "tapToStart": "Tippen zum Starten"
+    "tapToStart": "Tippen zum Starten",
+    "back": "DopaBrain Startseite"
   },
   "related": {
     "memoryCard": "Memory-Karten",

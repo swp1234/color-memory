@@ -2,7 +2,8 @@
   "app": {
     "title": "색상 기억력 테스트",
     "subtitle": "당신의 기억력을 테스트하세요",
-    "loading": "로딩 중..."
+    "loading": "로딩 중...",
+    "skipLink": "본문으로 이동"
   },
   "game": {
     "round": "라운드",
@@ -35,7 +36,8 @@
     "tutorialStep2": "같은 순서로 색상을 반복하세요",
     "tutorialStep3": "매 라운드 색상이 하나씩 추가됩니다",
     "tutorialGotIt": "알겠어요!",
-    "tapToStart": "터치해서 시작"
+    "tapToStart": "터치해서 시작",
+    "back": "DopaBrain 홈"
   },
   "related": {
     "memoryCard": "메모리 카드",

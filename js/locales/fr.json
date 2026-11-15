@@ -2,7 +2,8 @@
   "app": {
     "title": "Test de Mémoire des Couleurs",
     "subtitle": "Testez vos compétences en mémoire",
-    "loading": "Chargement..."
+    "loading": "Chargement...",
+    "skipLink": "Aller au contenu"
   },
   "game": {
     "round": "Manche",
@@ -35,7 +36,8 @@
     "tutorialStep2": "Repetez les couleurs dans l'ordre",
     "tutorialStep3": "Chaque manche ajoute une couleur",
     "tutorialGotIt": "Compris!",
-    "tapToStart": "Appuyez pour commencer"
+    "tapToStart": "Appuyez pour commencer",
+    "back": "Accueil DopaBrain"
   },
   "related": {
     "memoryCard": "Cartes mémoire",

@@ -2,7 +2,8 @@
   "app": {
     "title": "色彩记忆测试",
     "subtitle": "测试您的记忆能力",
-    "loading": "加载中..."
+    "loading": "加载中...",
+    "skipLink": "跳到内容"
   },
   "game": {
     "round": "轮次",
@@ -35,7 +36,8 @@
     "tutorialStep2": "按顺序重复颜色",
     "tutorialStep3": "每轮增加一种颜色",
     "tutorialGotIt": "明白了！",
-    "tapToStart": "点击开始"
+    "tapToStart": "点击开始",
+    "back": "DopaBrain 主页"
   },
   "related": {
     "memoryCard": "记忆卡片",

@@ -2,7 +2,8 @@
   "app": {
     "title": "Prueba de Memoria de Colores",
     "subtitle": "Prueba tus habilidades de memoria",
-    "loading": "Cargando..."
+    "loading": "Cargando...",
+    "skipLink": "Ir al contenido"
   },
   "game": {
     "round": "Ronda",
@@ -35,7 +36,8 @@
     "tutorialStep2": "Repite los colores en orden",
     "tutorialStep3": "Cada ronda agrega un color mas",
     "tutorialGotIt": "Entendido!",
-    "tapToStart": "Toca para empezar"
+    "tapToStart": "Toca para empezar",
+    "back": "Inicio de DopaBrain"
   },
   "related": {
     "memoryCard": "Tarjetas de memoria",

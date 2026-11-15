@@ -141,7 +141,7 @@ class I18n {
 
             if (element.tagName === 'INPUT' || element.tagName === 'TEXTAREA') {
                 element.placeholder = translation;
-            } else {
+            } else if (!element.querySelector('svg')) {
                 element.textContent = translation;
             }
         });

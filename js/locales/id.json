@@ -2,7 +2,8 @@
   "app": {
     "title": "Tes Memori Warna",
     "subtitle": "Uji kemampuan memori Anda",
-    "loading": "Memuat..."
+    "loading": "Memuat...",
+    "skipLink": "Lewati ke konten"
   },
   "game": {
     "round": "Putaran",
@@ -35,7 +36,8 @@
     "tutorialStep2": "Ulangi warna sesuai urutan",
     "tutorialStep3": "Setiap ronde menambahkan satu warna",
     "tutorialGotIt": "Mengerti!",
-    "tapToStart": "Ketuk untuk mulai"
+    "tapToStart": "Ketuk untuk mulai",
+    "back": "Beranda DopaBrain"
   },
   "related": {
     "memoryCard": "Kartu Memori",

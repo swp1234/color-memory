@@ -972,7 +972,7 @@ class ColorMemoryGame {
                 await navigator.share({ title: 'Color Memory', text, url });
             } else {
                 await navigator.clipboard.writeText(text + '\n' + url);
-                alert(window.i18n.t('share.copied') || 'Copied to clipboard!');
+                this.showNotification({ type: 'info', message: window.i18n?.t('share.copied') || 'Copied to clipboard!' });
             }
             trackColorMemoryStage('color_memory_share');
         } catch (error) {
@@ -1026,13 +1026,24 @@ class ColorMemoryGame {
         const resetBtn = leaderboardContainer.querySelector('#reset-leaderboard-btn');
         if (resetBtn) {
             resetBtn.addEventListener('click', () => {
-                if (confirm('Are you sure you want to reset all records?')) {
-                    this.leaderboard.resetScores();
-                    this.bestScore = 0;
-                    this._saveBestScore(0);
-                    this.displayLeaderboard({ isNewRecord: false, rank: -1, notifications: [] });
-                    alert('Records reset!');
+                if (resetBtn.dataset.confirming !== '1') {
+                    resetBtn.dataset.confirming = '1';
+                    const origText = resetBtn.textContent;
+                    resetBtn.textContent = 'Confirm Reset';
+                    setTimeout(() => {
+                        if (resetBtn.dataset.confirming === '1') {
+                            delete resetBtn.dataset.confirming;
+                            resetBtn.textContent = origText;
+                        }
+                    }, 3000);
+                    return;
                 }
+                delete resetBtn.dataset.confirming;
+                this.leaderboard.resetScores();
+                this.bestScore = 0;
+                this._saveBestScore(0);
+                this.displayLeaderboard({ isNewRecord: false, rank: -1, notifications: [] });
+                this.showNotification({ type: 'info', message: 'Records reset!' });
             });
         }
 

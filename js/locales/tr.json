@@ -2,7 +2,8 @@
   "app": {
     "title": "Renk Hafızası Testi",
     "subtitle": "Hafıza becerilerinizi test edin",
-    "loading": "Yükleniyor..."
+    "loading": "Yükleniyor...",
+    "skipLink": "İçeriğe geç"
   },
   "game": {
     "round": "Tur",
@@ -35,7 +36,8 @@
     "tutorialStep2": "Renkleri ayni sirada tekrarlayin",
     "tutorialStep3": "Her tur bir renk daha eklenir",
     "tutorialGotIt": "Anladim!",
-    "tapToStart": "Baslamak icin dokun"
+    "tapToStart": "Baslamak icin dokun",
+    "back": "DopaBrain Ana Sayfa"
   },
   "related": {
     "memoryCard": "Hafıza Kartı",

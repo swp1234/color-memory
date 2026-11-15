@@ -2,7 +2,8 @@
   "app": {
     "title": "Color Memory Test",
     "subtitle": "Test your memory skills",
-    "loading": "Loading..."
+    "loading": "Loading...",
+    "skipLink": "Skip to content"
   },
   "game": {
     "round": "Round",
@@ -35,7 +36,8 @@
     "tutorialStep2": "Repeat the sequence in order",
     "tutorialStep3": "Each round adds one more color",
     "tutorialGotIt": "Got it\\!",
-    "tapToStart": "Tap to Start"
+    "tapToStart": "Tap to Start",
+    "back": "DopaBrain Home"
   },
   "related": {
     "memoryCard": "Memory Card",
